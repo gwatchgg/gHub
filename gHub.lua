@@ -146,7 +146,7 @@ testTab:CreateDropdown({
     callback = function(selected)
         window:Notify({
             title = "Dropdown",
-            content = selected,
+            content = tostring(selected),
             duration = 5,
         })
     end,
