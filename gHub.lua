@@ -211,7 +211,7 @@ testTab:CreateInput({
 	icon = nil,
 	flag = "InputFlag",
 	numeric = true,
-	clearOnFocus = false,
+	clearOnFocus = true,
 	forgetState = false,
 	value = "",
 	placeholder = "Enter value",
