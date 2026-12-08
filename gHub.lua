@@ -24,6 +24,136 @@ local window = Rayfield:CreateWindow({
 	},
 })
 
+
+
+
+
+
+--########################################## UTILITY TAB #########################################
+local utilityTab = window:CreateTab({ name = "Utility", icon = 93364949241311 })
+utilityTab:CreateDivider({ text = "Unload is on configuration.", line = "false"})
+
+utilityTab:CreateButton({
+    name = "Rejoin server",
+    callback = function()
+        local ts = game:GetService("TeleportService")
+        local p = game:GetService("Players").LocalPlayer
+        ts:TeleportToPlaceInstance(game.PlaceId, game.JobId, p)
+    end,
+})
+
+utilityTab:CreateButton({
+    name = "Load morfOS",
+    description = "",
+    callback = function()
+        window:Toast({
+            title = "Running...",
+            subtitle = "",
+            subtitleAbove = false,
+            icon = nil,
+            avatar = nil,
+            minWidth = nil,
+            position = "Top",
+            duration = 4,
+        })
+        
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/formidy/morfOS/refs/heads/main/main.lua"))()
+        window:Toast({
+            title = "Runned succesfully (i think).",
+            subtitle = "",
+            subtitleAbove = false,
+            icon = nil,
+            avatar = nil,
+            minWidth = nil,
+            position = "Top",
+            duration = 4,
+        })
+    end,
+})
+
+utilityTab:CreateButton({
+    name = "Load moondiety",
+    description = "",
+    callback = function()
+        window:Toast({
+            title = "Running...",
+            subtitle = "",
+            subtitleAbove = false,
+            icon = nil,
+            avatar = nil,
+            minWidth = nil,
+            position = "Top",
+            duration = 4,
+        })
+        
+        loadstring(game:HttpGet("https://moondiety.com/loader"))()
+        window:Toast({
+            title = "Runned succesfully (i think).",
+            subtitle = "",
+            subtitleAbove = false,
+            icon = nil,
+            avatar = nil,
+            minWidth = nil,
+            position = "Top",
+            duration = 4,
+        })
+    end,
+})
+
+
+utilityTab:CreateButton({
+    name = "Load simplespy",
+    description = "NOT WORKING ON SOLARA",
+    callback = function()
+        window:Toast({
+            title = "Running...",
+            subtitle = "",
+            subtitleAbove = false,
+            icon = nil,
+            avatar = nil,
+            minWidth = nil,
+            position = "Top",
+            duration = 4,
+        })
+        
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/78n/SimpleSpy/main/SimpleSpySource.lua"))()
+        window:Toast({
+            title = "Runned succesfully (i think).",
+            subtitle = "",
+            subtitleAbove = false,
+            icon = nil,
+            avatar = nil,
+            minWidth = nil,
+            position = "Top",
+            duration = 4,
+        })
+    end,
+})
+
+utilityTab:CreateText({
+    name = "Suggestions?",
+    text = [[I mean i wont really check them, but you can try to send me some ideas on the issues tab on the github page.
+    (https://github.com/gwatchgg/gHub/issues)
+    I SWEAR I WILL CHECK THEM EVENTUALLY, I PROMISE.]],
+})
+
+
+
+
+--idk put smth here apart from utilities, like a joke tab or smth, idk
+--aye autocomplete actually autocompletes my complains, lowk kinda cool ngl
+--i dont know what to put here, so i guess ill just leave it empty for now, maybe ill add smth later, idk, but for now its just a blank tab, so yeah, enjoy the emptiness, or not, idk, but yeah, bye.
+-- HHAHAHA IT ACTUALLY AUTOCOMPLETED THE COMMENT, I DIDNT EVEN TYPE IT ALL AND IT JUST POPPED UP, i mean, i guess it makes sense, but still, its kinda funny ngl.
+-- oh god i love vs code
+
+
+
+
+
+
+
+
+
 -- ######################################### TESTING TAB #########################################
 local testTab = window:CreateTab({ name = "Testing", icon = 93364949241311 })
 testTab:CreateButton({
@@ -289,29 +419,6 @@ testTab:CreateDivider({ text = "end", line = "true", spacing = "20" })
 
 
 
-
---########################################## UTILITY TAB #########################################
-local utilityTab = window:CreateTab({ name = "Utility", icon = 93364949241311 })
-utilityTab:CreateDivider({ text = "Unload is on configuration.", line = "false"})
-
-utilityTab:CreateButton({
-    name = "Rejoin server",
-    callback = function()
-        local ts = game:GetService("TeleportService")
-        local p = game:GetService("Players").LocalPlayer
-        ts:TeleportToPlaceInstance(game.PlaceId, game.JobId, p)
-    end,
-})
-
-testTab:CreateDivider({ text = "This might not work... But im confident", line = "false", spacing = "20" })
-
-utilityTab:CreateButton({
-    name = "Load morfOS",
-    description = "",
-    callback = function()
-        loadstring(game:HttpGet("https://raw.githubusercontent.com/formidy/morfOS/refs/heads/main/main.lua"))()
-    end,
-})
 
 
 
