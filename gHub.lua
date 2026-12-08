@@ -144,11 +144,13 @@ testTab:CreateDropdown({
     options = { "Option 1", "Option 2", "Option 3" ,"Option 4", "Option 5", "Option 6", "Option 7", "Option 8", "Option 9", "Option 10" },
     value = "",
     callback = function(selected)
-        window:Notify({
-            title = "Dropdown",
-            content = tostring(selected),
-            duration = 5,
-        })
+        local text = if #selected > 0 then table.concat(selected, ", ") else "None"
+
+		window:Notify({
+			title = "Dropdown",
+			content = text,
+			duration = 5,
+		})
     end,
 })
 
