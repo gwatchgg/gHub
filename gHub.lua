@@ -16,19 +16,208 @@ local window = Rayfield:CreateWindow({
     bannerSize = UDim2.fromOffset(320, 80),
     showBanner = false,
     preventMultipleExecutions = true,
+    configuration = {
+		autoSave = true,
+		autoLoad = true,
+		fileName = "Config",
+		customFolder = "gHUB",
+	},
 })
 
--- local Window = Rayfield:CreateWindow({
---     name = "My Window",
---     bannerImage = 1234567890,
---     bannerSize = UDim2.fromOffset(320, 80),
---     showBanner = true,
---     preventMultipleExecutions = true,
--- })
+-- ######################################### TESTING TAB #########################################
+local testTab = window:CreateTab({ name = "Testing", icon = 93364949241311 })
+testTab:CreateButton({
+    name = "Button",
+    description = "Description",
+    callback = function()
+        window:Notify({
+            title = "Button",
+            content = "Triggered",
+            duration = 5,
+        })
+        
+    end,
+})
 
-local tab = window:CreateTab({ name = "Home", icon = 93364949241311 })
+testTab:CreateButton({
+    name = "Toast",
+    description = "Toast test",
+    callback = function()
+        window:Toast({
+            title = "Button",
+            subtitle = "Triggered",
+            position = "Top",
+            duration = 4,
+        })
+    end,
+})
 
-tab:CreateButton({
+testTab:CreateToggle({
+    name = "Toggle",
+    flag = "ToggleFlag",
+    value = false,
+    callback = function(value: boolean)
+        window:Notify({
+            title = "Toggle",
+            content = tostring(value),
+            duration = 5,
+        })
+    end,
+})
+
+local sliderConsole = testTab:CreateConsole({
+    name = "Slider Console",
+    height = 50,
+    follow = true,
+    maxLines = 200,
+})
+
+testTab:CreateSlider({
+    name = "Slider",
+    flag = "SliderFlag",
+    range = { 0, 100 },
+    increment = 1,
+    value = 50,
+    suffix = "",
+    callback = function(value: number)
+        sliderConsole:Append("Slider value: " .. tostring(value))
+    end,
+})
+
+testTab:CreateDropdown({
+    name = "Dropdown Name",
+    flag = "DropdownFlag",
+    multiSelect = false,
+    options = { "Option 1", "Option 2", "Option 3" ,"Option 4", "Option 5", "Option 6", "Option 7", "Option 8", "Option 9", "Option 10" },
+    value = "",
+    callback = function(selected)
+        window:Notify({
+            title = "Dropdown",
+            content = selected,
+            duration = 5,
+        })
+    end,
+})
+
+testTab:CreateInput({
+    name = "Input",
+    description = "",
+    icon = nil,
+    flag = "InputFlag",
+    numeric = false,
+    clearOnFocus = false,
+    forgetState = false,
+    value = "",
+    placeholder = "Enter value",
+    callback = function(text: string)
+        window:Notify({
+            title = "Input",
+            content = text,
+            duration = 5,
+        })
+    end,
+})
+
+testTab:CreateKeybind({
+    name = "Keybind Name",
+    description = "",
+    icon = nil,
+    flag = "KeybindFlag",
+    forgetState = false,
+    value = Enum.KeyCode.LeftShift,
+    hold = false,
+    holdThreshold = 0.2,
+    callback = function(key)
+        window:Notify({
+            title = "Keybind",
+            content = "Pressed: " .. key.Name,
+            duration = 5,
+        })
+    end,
+    onChanged = function(newKey)
+        window:Notify({
+            title = "Keybind",
+            content = "Changed to: " .. newKey.Name,
+            duration = 5,
+        })
+    end,
+})
+
+
+testTab:CreateColorPicker({
+    name = "Color Picker",
+    flag = "ColorFlag",
+    color = Color3.fromRGB(255, 255, 255),
+    alpha = 1,
+    callback = function(color: Color3, alpha: number)
+        window:Notify({
+            title = "Color Picker",
+            content = "Color: " .. tostring(color) .. ", Alpha: " .. tostring(alpha),
+            duration = 5,
+        })
+    end,
+})
+
+
+
+local statTest = testTab:CreateStat({
+	name = "Stat",
+	prefix = "(prefix)",
+	suffix = "(suffix)",
+	value = 0,
+})
+
+testTab:CreateInput({
+	name = "Input Name",
+	description = "",
+	icon = nil,
+	flag = "InputFlag",
+	numeric = true,
+	clearOnFocus = false,
+	forgetState = false,
+	value = "",
+	placeholder = "Enter value",
+	callback = function(text: string)
+		local amount = tonumber(text)
+		if amount then
+			statTest:Set(statTest.value + amount)
+		end
+	end,
+})
+
+local progressTest = testTab:CreateProgress({
+    name = "Progress Name",
+    range = { 0, 100 },
+    value = 0,
+})
+
+testTab:CreateSlider({
+    name = "Slider Name",
+    flag = "SliderFlag",
+    range = { 0, 100 },
+    increment = 1,
+    value = 50,
+    suffix = "",
+    callback = function(value: number)
+        progressTest:Set(value)
+    end,
+})
+
+testTab:CreateDivider()
+
+testTab:CreateText({
+    name = "Simple text",
+    text = "This is a simple text element. It can be used to display information or instructions to the user.",
+})
+
+testTab:CreateDivider({ text = "Divider with text" })
+testTab:CreateDivider({ line = "false", spacing = "20"})
+testTab:CreateDivider({ text = "end", line = "true", spacing = "20" })
+
+
+
+local utilityTab = window:CreateTab({ name = "Utility", icon = 93364949241311 })
+utilityTab:CreateButton({
     name = "Rejoin server",
     callback = function()
         local ts = game:GetService("TeleportService")
@@ -37,7 +226,17 @@ tab:CreateButton({
     end,
 })
 
-local sprint = tab:CreateToggle({
+
+utilityTab:CreateButton({
+    name = "Button",
+    callback = function()
+        local ts = game:GetService("TeleportService")
+        local p = game:GetService("Players").LocalPlayer
+        ts:TeleportToPlaceInstance(game.PlaceId, game.JobId, p)
+    end,
+})
+
+local sprint = testTab:CreateToggle({
     name = "Auto Sprint",
     flag = "AutoSprint",
     value = true,
@@ -48,7 +247,7 @@ local sprint = tab:CreateToggle({
 
 sprint:Set(false)
 
-tab:CreateSlider({
+testTab:CreateSlider({
     name = "Field of view",
     range = { 70, 120 },
     increment = 1,
@@ -59,7 +258,7 @@ tab:CreateSlider({
     end,
 })
 
-tab:CreateDropdown({
+testTab:CreateDropdown({
     name = "Modules",
     multiSelect = true,
     options = { "Aimbot", "ESP", "Fly", "Noclip" },
@@ -69,7 +268,7 @@ tab:CreateDropdown({
     end,
 })
 
-tab:CreateInput({
+testTab:CreateInput({
     name = "Max players",
     numeric = true,
     value = "16",
@@ -79,7 +278,7 @@ tab:CreateInput({
     end,
 })
 
-tab:CreateKeybind({
+testTab:CreateKeybind({
     name = "Sprint",
     value = Enum.KeyCode.LeftShift,
     callback = function(key)
@@ -87,7 +286,7 @@ tab:CreateKeybind({
     end,
 })
 
-tab:CreateColorPicker({
+testTab:CreateColorPicker({
     name = "Highlight",
     color = Color3.fromRGB(96, 205, 255),
     callback = function(color, alpha)
@@ -95,7 +294,7 @@ tab:CreateColorPicker({
     end,
 })
 
-local revenue = tab:CreateStat({
+local revenue = testTab:CreateStat({
     name = "Revenue",
     prefix = "$",
     value = 12400,
@@ -103,7 +302,7 @@ local revenue = tab:CreateStat({
 
 revenue:Set(revenue.value + 500)
 
-local download = tab:CreateProgress({
+local download = testTab:CreateProgress({
     name = "Download",
     range = { 0, 100 },
     value = 35,
@@ -111,7 +310,7 @@ local download = tab:CreateProgress({
 
 download:Set(80)
 
-local console = tab:CreateConsole({
+local console = testTab:CreateConsole({
     name = "Console",
     height = 130,
     follow = true,
@@ -120,14 +319,14 @@ local console = tab:CreateConsole({
 
 console:Append("player joined")
 
-tab:CreateText({
+testTab:CreateText({
     name = "Read this first",
     text = "Either half can be left out, and the card closes up around what is left.",
 })
 
-tab:CreateDivider()
-tab:CreateDivider({ text = "or" })
-tab:CreateDivider({ line = false, spacing = 20 })  -- room, no rule
+testTab:CreateDivider()
+testTab:CreateDivider({ text = "or" })
+testTab:CreateDivider({ line = false, spacing = 20 })  -- room, no rule
 
 window:Notify({
     title = "Auto-saved",
@@ -227,7 +426,7 @@ tag:Set({ text = "live", color = Color3.fromRGB(80, 200, 120) })
 -- -- })
 -- window:CreateTab({ name = "Files", icon = 93364949241311 })
 -- window:CreateTab({ name = "Servers", icon = "rbxassetid://93364949241311" })
--- tab:CreateButton({ name = "Alert", icon = getcustomasset("my-icons/alert.png") })
+-- testTab:CreateButton({ name = "Alert", icon = getcustomasset("my-icons/alert.png") })
 
 -- Rayfield:CreateWindow({
 --     name = "Example",
