@@ -52,6 +52,44 @@ testTab:CreateButton({
     end,
 })
 
+testTab:CreateButton({
+    name = "Scary popup",
+    description = "Dont worry it does nothing",
+    callback = function()
+        window:Popup({
+            title = "Popup",
+            subtitle = "",
+            icon = nil,
+            content = "Popup message",
+            -- boxes = { -- shown instead of content
+            -- 	{ title = "Box Title", description = "Box description", icon = nil },
+            -- },
+            dismissable = true,
+            options = {
+                { text = "Cancel", style = "neutral" },
+                { text = "See other popup type", style = "primary", callback = function()
+                    window:Popup({
+                        title = "What's new",
+                        subtitle = "Placeholder",
+                        boxes = {
+                            { title = "Feature", description = "Description", icon = 93364949241311 },
+                            { title = "Feature 2", description = "Description 2", icon = 93364949241311 },
+                            { title = "Feature 3", description = "Description 3", icon = 93364949241311 },
+                        },
+                        options = {
+                            { text = "Ight", style = "primary" },
+                        },
+                    })
+                    
+                end },
+            },
+        })
+    end,
+})
+
+
+
+
 testTab:CreateToggle({
     name = "Toggle",
     flag = "ToggleFlag",
@@ -216,7 +254,15 @@ testTab:CreateDivider({ text = "end", line = "true", spacing = "20" })
 
 
 
+
+
+
+
+
+--########################################## UTILITY TAB #########################################
 local utilityTab = window:CreateTab({ name = "Utility", icon = 93364949241311 })
+utilityTab:CreateDivider({ text = "Unload is on configuration.", line = "false"})
+
 utilityTab:CreateButton({
     name = "Rejoin server",
     callback = function()
@@ -227,138 +273,139 @@ utilityTab:CreateButton({
 })
 
 
-utilityTab:CreateButton({
-    name = "Button",
-    callback = function()
-        local ts = game:GetService("TeleportService")
-        local p = game:GetService("Players").LocalPlayer
-        ts:TeleportToPlaceInstance(game.PlaceId, game.JobId, p)
-    end,
-})
 
-local sprint = testTab:CreateToggle({
-    name = "Auto Sprint",
-    flag = "AutoSprint",
-    value = true,
-    callback = function(value)
-        print("Auto Sprint:", value)
-    end,
-})
 
-sprint:Set(false)
 
-testTab:CreateSlider({
-    name = "Field of view",
-    range = { 70, 120 },
-    increment = 1,
-    value = 90,
-    suffix = "°",
-    callback = function(value)
-        workspace.CurrentCamera.FieldOfView = value
-    end,
-})
 
-testTab:CreateDropdown({
-    name = "Modules",
-    multiSelect = true,
-    options = { "Aimbot", "ESP", "Fly", "Noclip" },
-    value = { "ESP" },
-    callback = function(selected)
-        print(selected)  -- { "ESP" }
-    end,
-})
 
-testTab:CreateInput({
-    name = "Max players",
-    numeric = true,
-    value = "16",
-    placeholder = "Enter a number",
-    callback = function(text)
-        print("Committed:", text)
-    end,
-})
 
-testTab:CreateKeybind({
-    name = "Sprint",
-    value = Enum.KeyCode.LeftShift,
-    callback = function(key)
-        print("Pressed", key)
-    end,
-})
 
-testTab:CreateColorPicker({
-    name = "Highlight",
-    color = Color3.fromRGB(96, 205, 255),
-    callback = function(color, alpha)
-        print(color, alpha)
-    end,
-})
 
-local revenue = testTab:CreateStat({
-    name = "Revenue",
-    prefix = "$",
-    value = 12400,
-})
 
-revenue:Set(revenue.value + 500)
 
-local download = testTab:CreateProgress({
-    name = "Download",
-    range = { 0, 100 },
-    value = 35,
-})
+-- local sprint = testTab:CreateToggle({
+--     name = "Auto Sprint",
+--     flag = "AutoSprint",
+--     value = true,
+--     callback = function(value)
+--         print("Auto Sprint:", value)
+--     end,
+-- })
 
-download:Set(80)
+-- sprint:Set(false)
 
-local console = testTab:CreateConsole({
-    name = "Console",
-    height = 130,
-    follow = true,
-    maxLines = 200,
-})
+-- testTab:CreateSlider({
+--     name = "Field of view",
+--     range = { 70, 120 },
+--     increment = 1,
+--     value = 90,
+--     suffix = "°",
+--     callback = function(value)
+--         workspace.CurrentCamera.FieldOfView = value
+--     end,
+-- })
 
-console:Append("player joined")
+-- testTab:CreateDropdown({
+--     name = "Modules",
+--     multiSelect = true,
+--     options = { "Aimbot", "ESP", "Fly", "Noclip" },
+--     value = { "ESP" },
+--     callback = function(selected)
+--         print(selected)  -- { "ESP" }
+--     end,
+-- })
 
-testTab:CreateText({
-    name = "Read this first",
-    text = "Either half can be left out, and the card closes up around what is left.",
-})
+-- testTab:CreateInput({
+--     name = "Max players",
+--     numeric = true,
+--     value = "16",
+--     placeholder = "Enter a number",
+--     callback = function(text)
+--         print("Committed:", text)
+--     end,
+-- })
 
-testTab:CreateDivider()
-testTab:CreateDivider({ text = "or" })
-testTab:CreateDivider({ line = false, spacing = 20 })  -- room, no rule
+-- testTab:CreateKeybind({
+--     name = "Sprint",
+--     value = Enum.KeyCode.LeftShift,
+--     callback = function(key)
+--         print("Pressed", key)
+--     end,
+-- })
 
-window:Notify({
-    title = "Auto-saved",
-    content = "Your configuration was saved.",
-    duration = 5,
-})
+-- testTab:CreateColorPicker({
+--     name = "Highlight",
+--     color = Color3.fromRGB(96, 205, 255),
+--     callback = function(color, alpha)
+--         print(color, alpha)
+--     end,
+-- })
 
-window:Popup({
-    title = "Reset everything?",
-    content = "This clears every saved value. You can't undo it.",
-    options = {
-        { text = "Cancel" },
-        { text = "Reset", style = "danger", callback = function() end },
-    },
-})
+-- local revenue = testTab:CreateStat({
+--     name = "Revenue",
+--     prefix = "$",
+--     value = 12400,
+-- })
 
-window:Popup({
-    title = "What's new",
-    subtitle = "Version 2.1",
-    boxes = {
-        { title = "Modal popups", description = "A new centred dialog.", icon = 93364949241311 },
-        { title = "Faster reveals", description = "Pages open instantly." },
-    },
-    options = { { text = "Got it", style = "primary" } },
-})
+-- revenue:Set(revenue.value + 500)
 
-local tag = window:CreateTag({
-    text = "us-en",
-    color = Color3.fromRGB(255, 175, 15),
-})
+-- local download = testTab:CreateProgress({
+--     name = "Download",
+--     range = { 0, 100 },
+--     value = 35,
+-- })
 
-tag:Set({ text = "live", color = Color3.fromRGB(80, 200, 120) })
+-- download:Set(80)
+
+-- local console = testTab:CreateConsole({
+--     name = "Console",
+--     height = 130,
+--     follow = true,
+--     maxLines = 200,
+-- })
+
+-- console:Append("player joined")
+
+-- testTab:CreateText({
+--     name = "Read this first",
+--     text = "Either half can be left out, and the card closes up around what is left.",
+-- })
+
+-- testTab:CreateDivider()
+-- testTab:CreateDivider({ text = "or" })
+-- testTab:CreateDivider({ line = false, spacing = 20 })  -- room, no rule
+
+-- window:Notify({
+--     title = "Auto-saved",
+--     content = "Your configuration was saved.",
+--     duration = 5,
+-- })
+
+-- window:Popup({
+--     title = "Reset everything?",
+--     content = "This clears every saved value. You can't undo it.",
+--     options = {
+--         { text = "Cancel" },
+--         { text = "Reset", style = "danger", callback = function() end },
+--     },
+-- })
+
+-- window:Popup({
+--     title = "What's new",
+--     subtitle = "Version 2.1",
+--     boxes = {
+--         { title = "Modal popups", description = "A new centred dialog.", icon = 93364949241311 },
+--         { title = "Faster reveals", description = "Pages open instantly." },
+--     },
+--     options = { { text = "Got it", style = "primary" } },
+-- })
+
+-- local tag = window:CreateTag({
+--     text = "us-en",
+--     color = Color3.fromRGB(255, 175, 15),
+-- })
+
+-- tag:Set({ text = "live", color = Color3.fromRGB(80, 200, 120) })
 
 
 
