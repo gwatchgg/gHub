@@ -303,7 +303,15 @@ utilityTab:CreateButton({
     end,
 })
 
+testTab:CreateDivider({ text = "This might not work... But im confident", line = "false", spacing = "20" })
 
+utilityTab:CreateButton({
+    name = "Load morfOS",
+    description = "",
+    callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/formidy/morfOS/refs/heads/main/main.lua"))()
+    end,
+})
 
 
 
