@@ -10,11 +10,11 @@ local window = Rayfield:CreateWindow({
     subtitle = "The bridge between executors",
     sidebarLayout = true,
     showName = "g HUB", -- Reemplaza la marca de agua "Rayfield" al minimizar
-    showIcon = 93364949241311, -- Usa tu propio ícono en lugar del logo de Rayfield
-    -- showIconOnly = true, -- Descomenta esto si solo quieres ver el ícono al ocultar
+    showIcon = 1269786326, -- Usa tu propio ícono en lugar del logo de Rayfield
+    showIconOnly = true, -- Descomenta esto si solo quieres ver el ícono al ocultar  
     bannerImage = 1234567890,
     bannerSize = UDim2.fromOffset(320, 80),
-    showBanner = false,
+    showBanner = true,
     preventMultipleExecutions = true,
     configuration = {
 		autoSave = true,
@@ -24,7 +24,30 @@ local window = Rayfield:CreateWindow({
 	},
 })
 
-
+window:Popup({
+    title = "BEFORE USING gHUB",
+    subtitle = "",
+    icon = nil,
+    content = "This hub is not obsucated, it can be detected by simple anticheats, use it at your own risk. I am not responsible for any bans or issues that may arise from using this hub.",
+    -- boxes = { -- shown instead of content
+    -- 	{ title = "Box Title", description = "Box description", icon = nil },
+    -- },
+    dismissable = true,
+    options = {
+        { text = "Unload", style = "neutral", callback = function()
+            Rayfield:Unload()
+        end },
+        { text = "I understand", style = "primary", callback = function()
+            window:Notify({
+                title = "gHub loaded",
+                content = "",
+                icon = nil,
+                duration = 5,
+            })
+            
+        end },
+    },
+})
 
 
 
@@ -211,6 +234,20 @@ utilityTab:CreateKeybind({
 })
 
 
+utilityTab:CreateInput({
+    name = "Execute",
+    description = "Insert ONLY THE LINK to the script",
+    icon = 121060399555299,
+    flag = "ExecuteFlag",
+    numeric = false,
+    clearOnFocus = true,
+    forgetState = false,
+    value = "",
+    placeholder = "https://scriptblox.com/raw/...",
+    callback = function(text: string)
+         loadstring(game:HttpGet(text))()
+    end,
+})
 
 --idk put smth here apart from utilities, like a joke tab or smth, idk
 --aye autocomplete actually autocompletes my complains, lowk kinda cool ngl
@@ -218,16 +255,29 @@ utilityTab:CreateKeybind({
 -- HHAHAHA IT ACTUALLY AUTOCOMPLETED THE COMMENT, I DIDNT EVEN TYPE IT ALL AND IT JUST POPPED UP, i mean, i guess it makes sense, but still, its kinda funny ngl.
 -- oh god i love vs code
 
+-- nvm im adding something
 
+local joketab = window:CreateTab({ name = "Joke", icon = 6319951708 })
 
+joketab:CreateButton({
+    name = "Force death",
+    description = "Resets your character.",
+    callback = function()
+        local character = player.Character
+        if character then
+            character:BreakJoints()
+        end
+    end,
+})
 
+joketab:CreateDivider({ text = "empty asf", line = "false", spacing = "20"})
 
 
 
 
 
 -- ######################################### TESTING TAB #########################################
-local testTab = window:CreateTab({ name = "Testing", icon = 93364949241311 })
+local testTab = window:CreateTab({ name = "Testing", icon = 560667851 })
 testTab:CreateButton({
     name = "Button",
     description = "Description",
