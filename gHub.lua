@@ -137,6 +137,78 @@ utilityTab:CreateText({
     I SWEAR I WILL CHECK THEM EVENTUALLY, I PROMISE.]],
 })
 
+local Players = game:GetService("Players")
+local StarterGui = game:GetService("StarterGui")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local uiHidden = false
+local hiddenGuis = {}
+
+local function setUIVisibility(hide)
+	uiHidden = hide
+	
+	-- Toggle CoreGui (Chat, Backpack, Health, PlayerList, Emotes)
+	StarterGui:SetCoreGuiEnabled(Enum.CoreGuiType.All, not hide)
+	
+	if hide then
+		-- Hide currently enabled ScreenGuis and remember them
+		for _, gui in ipairs(playerGui:GetChildren()) do
+			if gui:IsA("ScreenGui") and gui.Enabled then
+				gui.Enabled = false
+				hiddenGuis[gui] = true
+			end
+		end
+	else
+		-- Restore only the ScreenGuis that were originally enabled
+		for gui in pairs(hiddenGuis) do
+			if gui and gui.Parent then
+				gui.Enabled = true
+			end
+		end
+		table.clear(hiddenGuis)
+	end
+end
+
+-- Automatically hide any new GUIs that load while hidden mode is active
+playerGui.ChildAdded:Connect(function(child)
+	if uiHidden and child:IsA("ScreenGui") and child.Enabled then
+		child.Enabled = false
+		hiddenGuis[child] = true
+	end
+end)
+
+
+utilityTab:CreateKeybind({
+	name = "Toggle All UI",
+	description = "Hides or shows all CoreGuis and ScreenGuis",
+	icon = nil,
+	flag = "ToggleUIFlag",
+	forgetState = false,
+	value = Enum.KeyCode.M,
+	hold = false,
+	holdThreshold = 0.2,
+	callback = function(key)
+		setUIVisibility(not uiHidden)
+		
+		-- Optional: Only notify when turning UI back ON so the notification doesn't show in hidden mode
+		if not uiHidden then
+			window:Notify({
+				title = "UI Restored",
+				content = "All interfaces are now visible.",
+				duration = 3,
+			})
+		end
+	end,
+	onChanged = function(newKey)
+		window:Notify({
+			title = "Keybind",
+			content = "Changed to: " .. newKey.Name,
+			duration = 5,
+		})
+	end,
+})
 
 
 
