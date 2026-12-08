@@ -67,7 +67,7 @@ testTab:CreateToggle({
 
 local sliderConsole = testTab:CreateConsole({
     name = "Slider Console",
-    height = 50,
+    height = 150,
     follow = true,
     maxLines = 200,
 })
