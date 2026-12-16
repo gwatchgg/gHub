@@ -51,14 +51,30 @@ window:Popup({
 
 --########################################### GAME LOADER TAB   #########################################
 
-local BASE_URL = "https://githubusercontent.com"
+local BASE_URL = "https://raw.githubusercontent.com/gwatchgg/gHub/main/games/"
 local placeId = tostring(game.PlaceId)
+local fullUrl = BASE_URL .. placeId .. ".lua?t=" .. tostring(os.time())
+
+local function toast(title: string, subtitle: string)
+	window:Toast({
+		title = title,
+		subtitle = subtitle,
+		subtitleAbove = false,
+		icon = nil,
+		avatar = nil,
+		minWidth = nil,
+		position = "Top",
+		duration = 5,
+	})
+end
 
 local httpOk, scriptContent = pcall(function()
-	return (game :: any):HttpGet(BASE_URL .. placeId .. ".lua?t=" .. tostring(os.time()))
+	return (game :: any):HttpGet(fullUrl)
 end)
 
-if httpOk and scriptContent and not string.find(scriptContent, "404: Not Found") then
+if not httpOk or not scriptContent or string.find(scriptContent, "404: Not Found") then
+	toast("Game Module Not Found", "PlaceId: " .. placeId)
+else
 	local runOk, runErr = pcall(function()
 		local chunk, compileErr = loadstring(scriptContent)
 		if not chunk then
@@ -68,16 +84,14 @@ if httpOk and scriptContent and not string.find(scriptContent, "404: Not Found")
 		local gameModule = (chunk :: () -> any)()
 		if type(gameModule) == "function" then
 			gameModule(window, Rayfield)
+			toast("Game Module Loaded", "PlaceId: " .. placeId)
+		else
+			toast("Invalid Module Format", "Expected function, got " .. type(gameModule))
 		end
 	end)
 
 	if not runOk then
-		window:Notify({
-			title = "Error loading game module",
-			content = tostring(runErr),
-			icon = nil,
-			duration = 5,
-		})
+		toast("Game Module Error", tostring(runErr))
 	end
 end
 
