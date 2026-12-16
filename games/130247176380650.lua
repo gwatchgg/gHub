@@ -5,7 +5,6 @@
 -- 1. OUTSIDE: Services, variables, and helper functions
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
-local character = player.Character or player.CharacterAdded:Wait()
 local function teleportTo(pos: Vector3)
 	local character = player.Character or player.CharacterAdded:Wait()
 	character:PivotTo(CFrame.new(pos))
