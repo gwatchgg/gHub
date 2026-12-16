@@ -51,16 +51,34 @@ window:Popup({
 
 --########################################### GAME LOADER TAB   #########################################
 
-local BASE_URL = "https://raw.githubusercontent.com/gwatchgg/gHub/main/games/"
+local BASE_URL = "https://githubusercontent.com"
 local placeId = tostring(game.PlaceId)
 
-local success, scriptContent = pcall(function()
-    return (game :: any):HttpGet(BASE_URL .. placeId .. ".lua")
+local httpOk, scriptContent = pcall(function()
+	return (game :: any):HttpGet(BASE_URL .. placeId .. ".lua")
 end)
 
-if success and scriptContent and not string.find(scriptContent, "404: Not Found") then
-    local gameModule = (loadstring(scriptContent) :: () -> (any, any) -> ())()
-    gameModule(window, Rayfield)
+if httpOk and scriptContent and not string.find(scriptContent, "404: Not Found") then
+	local runOk, runErr = pcall(function()
+		local chunk, compileErr = loadstring(scriptContent)
+		if not chunk then
+			error(compileErr)
+		end
+
+		local gameModule = (chunk :: () -> any)()
+		if type(gameModule) == "function" then
+			gameModule(window, Rayfield)
+		end
+	end)
+
+	if not runOk then
+		window:Notify({
+            title = "Error loading game module",
+            content = runErr,
+            icon = nil,
+            duration = 5,
+        })
+	end
 end
 
 
