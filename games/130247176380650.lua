@@ -1,5 +1,3 @@
-local Rayfield = (loadstring((game :: any):HttpGet("https://raw.githubusercontent.com/gwatchgg/rayfield-bannermod/refs/heads/main/siriusmod.luau")) :: () -> any)()
-
 -- 1. OUTSIDE: Services, variables, and helper functions
 local Players = game:GetService("Players")
 local player = Players.LocalPlayer
@@ -9,7 +7,7 @@ local function teleportTo(pos: Vector3)
 	character:PivotTo(CFrame.new(pos))
 end
 
--- 2. INSIDE: UI tabs and elements that need `window` and `Rayfield`
+-- 2. INSIDE: UI tabs and elements that receive `window` and `Rayfield` from your main hub
 return function(window, Rayfield)
 	local tab = window:CreateTab({ name = "Game here", icon = 93364949241311 })
 
