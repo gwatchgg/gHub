@@ -50,55 +50,51 @@ return function(window, Rayfield)
             duration = 4,
         })
 
-        gametab:CreateDivider({ text = "Actual Code made by me", line = "false", spacing = "20"})
-        gametab:CreateToggle({
-            name = "Space float",
-            flag = "0 gravity and platformstand",
-            value = false,
-            callback = function(value: boolean)
-                if value then
-                    window:Toast({
-                        title = "Enabled",
-                        subtitle = "Space float",
-                        subtitleAbove = false,
-                        icon = nil,
-                        avatar = nil,
-                        minWidth = nil,
-                        position = "Top",
-                        duration = 4,
-                    })
-                    local player = game.Players.LocalPlayer
-                    local character = player.Character or player.CharacterAdded:Wait()
-                    local humanoid = character:WaitForChild("Humanoid")
+    gametab:CreateDivider({ text = "Actual Code made by me", line = "false", spacing = "20"})
+    gametab:CreateToggle({
+        name = "Space float",
+        flag = "0 gravity and platformstand",
+        value = false,
+        callback = function(value: boolean)
+            if value then
+                window:Toast({
+                    title = "Enabled",
+                    subtitle = "Space float",
+                    subtitleAbove = false,
+                    icon = nil,
+                    avatar = nil,
+                    minWidth = nil,
+                    position = "Top",
+                    duration = 4,
+                })
+                local player = game.Players.LocalPlayer
+                local character = player.Character or player.CharacterAdded:Wait()
+                local humanoid = character:WaitForChild("Humanoid")
+                workspace.Gravity = 0
+                humanoid.PlatformStand = true
+                humanoid:ChangeState(Enum.HumanoidStateType.PlatformStanding)
+            else
+                window:Toast({
+                    title = "Disabled",
+                    subtitle = "Space float",
+                    subtitleAbove = false,
+                    icon = nil,
+                    avatar = nil,
+                    minWidth = nil,
+                    position = "Top",
+                    duration = 4,
+                })
+                local player = game.Players.LocalPlayer
+                local character = player.Character or player.CharacterAdded:Wait()
+                local humanoid = character:WaitForChild("Humanoid")
 
-                    workspace.Gravity = 0
+                workspace.Gravity = 196.2
 
-                    humanoid.PlatformStand = true
-                    humanoid:ChangeState(Enum.HumanoidStateType.PlatformStanding)
-                else
-                    window:Toast({
-                        title = "Disabled",
-                        subtitle = "Space float",
-                        subtitleAbove = false,
-                        icon = nil,
-                        avatar = nil,
-                        minWidth = nil,
-                        position = "Top",
-                        duration = 4,
-                    })
-                    local player = game.Players.LocalPlayer
-                    local character = player.Character or player.CharacterAdded:Wait()
-                    local humanoid = character:WaitForChild("Humanoid")
-
-                    workspace.Gravity = 196.2
-
-                    humanoid.PlatformStand = false
-                    humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
-                end
-            end,
-        })
-
+                humanoid.PlatformStand = false
+                humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+            end
         end,
     })
-    
+    end,
+})
 end
