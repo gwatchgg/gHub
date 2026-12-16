@@ -1,6 +1,24 @@
 --[[ 
 gHUB
 A bridge between my favorite hubs and things
+
+dude why are you peeking this
+man i wish i were popular enough to have people peek my scripts, but alas, i am not
+jst go on and execute this bru
+oh yea and about the warning
+so um its possible logically to register the ui, and because this hub is not obfuscated 
+(this is literal bare code that any anticheat can use, and because is open source anyone can patch it LITERALLY FROM ROOT),
+it can be detected by simple anticheats, so use it at your own risk
+or not
+lowk
+jst dont blame me if you get banned, i warned you
+- G
+(thats why its called gHUB, because its my hub, or at least one that i made to myself)
+
+
+
+COPY MADE BY [here put your name]
+                |- literally me btw
 ]]-- 
 local Rayfield = (loadstring((game :: any):HttpGet("https://raw.githubusercontent.com/gwatchgg/rayfield-bannermod/refs/heads/main/siriusmod.luau")) :: () -> any)()
 
@@ -51,7 +69,8 @@ window:Popup({
 
 --########################################### GAME LOADER TAB   #########################################
 
-local BASE_URL = "https://raw.githubusercontent.com/gwatchgg/gHub/main/games/"
+
+local BASE_URL = "https://raw.githubusercontent.com/gwatchgg/gHub/main/games/" --IF THIS GOT MODIFIED, DUDE YOU GOT HACKED
 local placeId = tostring(game.PlaceId)
 local fullUrl = BASE_URL .. placeId .. ".lua?t=" .. tostring(os.time())
 
@@ -95,6 +114,16 @@ else
 	end
 end
 
+window:Toast({
+    title = "Loaded the game tab loader",
+    subtitle = "and also the game load ig",
+    subtitleAbove = false,
+    icon = nil,
+    avatar = nil,
+    minWidth = nil,
+    position = "Top",
+    duration = 2,
+})
 
 
 --########################################## UTILITY TAB #########################################
