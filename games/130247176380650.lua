@@ -1,3 +1,4 @@
+local Rayfield = (loadstring((game :: any):HttpGet("https://raw.githubusercontent.com/gwatchgg/rayfield-bannermod/refs/heads/main/siriusmod.luau")) :: () -> any)()
 
 -- 1. OUTSIDE: Services, variables, and helper functions
 local Players = game:GetService("Players")
