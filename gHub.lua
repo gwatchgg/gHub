@@ -49,7 +49,19 @@ window:Popup({
     },
 })
 
+--########################################### GAME LOADER TAB   #########################################
 
+local BASE_URL = "https://raw.githubusercontent.com/gwatchgg/gHub/main/games/"
+local placeId = tostring(game.PlaceId)
+
+local success, scriptContent = pcall(function()
+    return (game :: any):HttpGet(BASE_URL .. placeId .. ".lua")
+end)
+
+if success and scriptContent and not string.find(scriptContent, "404: Not Found") then
+    local gameModule = (loadstring(scriptContent) :: () -> (any, any) -> ())()
+    gameModule(window, Rayfield)
+end
 
 
 --########################################## UTILITY TAB #########################################
