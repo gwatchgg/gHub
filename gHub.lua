@@ -55,7 +55,7 @@ local BASE_URL = "https://githubusercontent.com"
 local placeId = tostring(game.PlaceId)
 
 local httpOk, scriptContent = pcall(function()
-	return (game :: any):HttpGet(BASE_URL .. placeId .. ".lua")
+	return (game :: any):HttpGet(BASE_URL .. placeId .. ".lua?t=" .. tostring(os.time()))
 end)
 
 if httpOk and scriptContent and not string.find(scriptContent, "404: Not Found") then
@@ -73,13 +73,14 @@ if httpOk and scriptContent and not string.find(scriptContent, "404: Not Found")
 
 	if not runOk then
 		window:Notify({
-            title = "Error loading game module",
-            content = runErr,
-            icon = nil,
-            duration = 5,
-        })
+			title = "Error loading game module",
+			content = tostring(runErr),
+			icon = nil,
+			duration = 5,
+		})
 	end
 end
+
 
 
 --########################################## UTILITY TAB #########################################
