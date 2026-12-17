@@ -257,6 +257,12 @@ utilityTab:CreateButton({
 })
 
 utilityTab:CreateText({
+    name = "GAME ID",
+    text = tostring(game.PlaceId),
+})
+
+
+utilityTab:CreateText({
     name = "Suggestions?",
     text = [[I mean i wont really check them, but you can try to send me some ideas on the issues tab on the github page.
     (https://github.com/gwatchgg/gHub/issues)
