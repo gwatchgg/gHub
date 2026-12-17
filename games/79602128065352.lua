@@ -45,26 +45,22 @@ return function(window, Rayfield)
     local workspace = game:GetService("Workspace")
     local doomspires = workspace:WaitForChild("Doomspires")
 
-    local redteam = doomspires:WaitForChild("RED")
-    local blueteam = doomspires:WaitForChild("BLUE")
-    local yellowteam = doomspires:WaitForChild("YELLOW")
-    local greenteam = doomspires:WaitForChild("GREEN")
-
     -- Highlight only each team's spawn points
-    -- One Highlight per Spawns model covers every SpawnLocation inside it
+    -- Use team names so ESP can follow folders recreated for a new round.
     local teamColors = {
-        [redteam] = Color3.fromRGB(255, 0, 0),
-        [blueteam] = Color3.fromRGB(0, 0, 255),
-        [yellowteam] = Color3.fromRGB(255, 255, 0),
-        [greenteam] = Color3.fromRGB(0, 255, 0),
+        RED = Color3.fromRGB(255, 0, 0),
+        BLUE = Color3.fromRGB(0, 0, 255),
+        YELLOW = Color3.fromRGB(255, 255, 0),
+        GREEN = Color3.fromRGB(0, 255, 0),
     }
 
     local highlights = {}
 
     local function enableHighlights()
-        -- Create a new Highlight for each team's Spawns model
-        for team, color in pairs(teamColors) do
-            local spawns = team:FindFirstChild("Spawns")
+        -- Create a new Highlight for each team's current Spawns model
+        for teamName, color in pairs(teamColors) do
+            local teamFolder = doomspires:FindFirstChild(teamName)
+            local spawns = teamFolder and teamFolder:FindFirstChild("Spawns")
             if spawns then
                 local highlight = Instance.new("Highlight")
                 highlight.FillColor = color
@@ -135,14 +131,8 @@ return function(window, Rayfield)
     local function updateProgressBar(teamName)
         local progress = progressByTeam[teamName]
         local teamFolder = doomspires:FindFirstChild(teamName)
-        if progress and teamFolder then
-            progress:Set(countSpawns(teamFolder))
-            window:Notify({
-            title = tostring(countSpawns(teamFolder)),
-            content = tostring(teamName) .. " Spawns left",
-            icon = nil,
-            duration = 5,
-            })
+        if progress then
+            progress:Set(teamFolder and countSpawns(teamFolder) or 0)
         end
     end
 
@@ -154,6 +144,12 @@ return function(window, Rayfield)
             spawns.ChildRemoved:Connect(function(child)
                 if child:IsA("SpawnLocation") then
                     updateProgressBar(teamName)
+                    window:Notify({
+                    title = tostring(countSpawns(teamFolder)),
+                    content = tostring(teamName) .. " Spawns left",
+                    icon = nil,
+                    duration = 5,
+                    })
                 end
             end)
         end
