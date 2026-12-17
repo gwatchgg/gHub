@@ -161,7 +161,7 @@ return function(window, Rayfield)
             local character = player.Character or player.CharacterAdded:Wait()
             local root = character:WaitForChild("HumanoidRootPart")
 
-            local strength = text.tonumber() or 0.1
+            local strength = tonumber(text) or 0.1
 
             root.AssemblyAngularVelocity = Vector3.new(
                 (math.random() * 2 - 1) * strength,
@@ -173,12 +173,12 @@ return function(window, Rayfield)
     gametab:CreateText({
         name = "Info",
         text = [[Value	Effect
-                0.1	Very slow rotation
-                0.3	Gentle floating spin
-                0.5	Noticeable rotation
-                1	Moderate rotation
-                3	Fast spinning
-                10	Very fast spinning]],
+0.1	Very slow rotation
+0.3	Gentle floating spin
+0.5	Noticeable rotation
+1	Moderate rotation
+3	Fast spinning
+10	Very fast spinning]],
     })
     gametab:CreateInput({
         name = "Push Player",
@@ -195,7 +195,7 @@ return function(window, Rayfield)
             local character = player.Character or player.CharacterAdded:Wait()
             local root = character:WaitForChild("HumanoidRootPart")
 
-            local strength = 3
+            local strength = tonumber(text) or 3
 
             root.AssemblyLinearVelocity = Vector3.new(
                 (math.random() * 2 - 1) * strength,
@@ -207,13 +207,13 @@ return function(window, Rayfield)
     gametab:CreateText({
         name = "Info",
         text = [[Value	Effect
-                0.1	Almost no movement
-                0.5	Very gentle drift
-                1	Slow floating
-                3	Gentle push
-                5	Moderate push
-                10	Strong push
-                25	Very strong push]],
+0.1	Almost no movement
+0.5	Very gentle drift
+1	Slow floating
+3	Gentle push
+5	Moderate push
+10	Strong push
+25	Very strong push]],
     })
     
 end
