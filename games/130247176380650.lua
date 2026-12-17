@@ -160,7 +160,11 @@ return function(window, Rayfield)
             local player = game.Players.LocalPlayer
             local character = player.Character or player.CharacterAdded:Wait()
             local root = character:WaitForChild("HumanoidRootPart")
-
+            
+            print("tonumber:", type(tonumber))
+            print("text:", text)
+            print("text type:", type(text))
+            -- debug shi
             local strength = tonumber(text) or 0.1
 
             root.AssemblyAngularVelocity = Vector3.new(
