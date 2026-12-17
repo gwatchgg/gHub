@@ -84,7 +84,6 @@ return function(window, Rayfield)
         highlights = {}
     end
 
-    
     local redprogress = gametab:CreateProgress({
         name = "Total Red Spawns ",
         steps = 11,
@@ -108,8 +107,6 @@ return function(window, Rayfield)
         steps = 11,
         value = 11,
     })
-    
-    
 
     local progressByTeam = {
         RED = redprogress,
@@ -157,13 +154,60 @@ return function(window, Rayfield)
         updateProgressBar(teamName) -- initial sync at startup
     end
     
-    
+
+    local espEnabled = false
+    local spawnConnections = {}
+
+    local function refreshSpawnData()
+        -- Reconnect because the round may recreate the Doomspires/Spawns folders.
+        for _, connection in ipairs(spawnConnections) do
+            connection:Disconnect()
+        end
+        spawnConnections = {}
+
+        for teamName in pairs(progressByTeam) do
+            local teamFolder = doomspires:FindFirstChild(teamName)
+            local spawns = teamFolder and teamFolder:FindFirstChild("Spawns")
+            if spawns then
+                table.insert(spawnConnections, spawns.ChildAdded:Connect(function(child)
+                    if child:IsA("SpawnLocation") then
+                        updateProgressBar(teamName)
+                    end
+                end))
+                table.insert(spawnConnections, spawns.ChildRemoved:Connect(function(child)
+                    if child:IsA("SpawnLocation") then
+                        updateProgressBar(teamName)
+                    end
+                end))
+            end
+            updateProgressBar(teamName)
+        end
+
+        if espEnabled then
+            disableHighlights()
+            enableHighlights()
+        end
+
+        window:Notify({
+            title = "Spawn Fetch",
+            content = "Spawn counts refreshed",
+            icon = nil,
+            duration = 5,
+        })
+    end
+
+    gametab:CreateButton({
+        name = "Fetch Spawns",
+        description = "Click here every time round ends",
+        callback = refreshSpawnData,
+    })
 
     gametab:CreateToggle({
         name = "ESP spawns",
         flag = "ToggleFlagesp",
         value = false,
         callback = function(value: boolean)
+            espEnabled = value
             if value then
                 enableHighlights()
                 window:Notify({
