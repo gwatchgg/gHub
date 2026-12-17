@@ -87,28 +87,29 @@ return function(window, Rayfield)
     
     local redprogress = gametab:CreateProgress({
         name = "Total Red Spawns Destroyed",
-        range = { 11, 0 },
+        steps = 11,
         value = 11,
     })
 
     local blueprogress = gametab:CreateProgress({
         name = "Total Blue Spawns Destroyed",
-        range = { 11, 0 },
+        steps = 11,
         value = 11,
     })
 
     local yellowprogress = gametab:CreateProgress({
         name = "Total Yellow Spawns Destroyed",
-        range = { 11, 0 },
+        steps = 11,
         value = 11,
     })
 
     local greenprogress = gametab:CreateProgress({
         name = "Total Green Spawns Destroyed",
-        range = { 11, 0 },
+        steps = 11,
         value = 11,
     })
-
+    
+    
 
     local progressByTeam = {
         RED = redprogress,
@@ -116,7 +117,7 @@ return function(window, Rayfield)
         YELLOW = yellowprogress,
         GREEN = greenprogress,
     }
-    
+
 
     -- Count the SpawnLocations that physically exist in a team's Spawns model
     local function countSpawns(teamFolder)
