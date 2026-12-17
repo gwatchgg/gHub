@@ -4,7 +4,7 @@
 
 -- 2. INSIDE: UI tabs and elements that receive `window` and `Rayfield` from your main hub
 return function(window, Rayfield)
-    local gametab = window:CreateTab({ name = "Template", icon = 93364949241311 })
+    local gametab = window:CreateTab({ name = "Baseplate", icon = 7293805284 })
     gametab:CreateDivider({ text = "BEST HUB FOR THIS GAME", line = "false", spacing = "20" })
 	gametab:CreateButton({
 		name = "MorfOS",
