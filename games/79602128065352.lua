@@ -142,7 +142,7 @@ return function(window, Rayfield)
             content = tostring(teamName) .. " Spawns left",
             icon = nil,
             duration = 5,
-        })
+            })
         end
     end
 
