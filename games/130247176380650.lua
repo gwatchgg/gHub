@@ -70,11 +70,33 @@ return function(window, Rayfield)
 					duration = 4,
 				})
 				local player = game.Players.LocalPlayer
-				local character = player.Character or player.CharacterAdded:Wait()
-				local humanoid = character:WaitForChild("Humanoid")
-				workspace.Gravity = 0
-				humanoid.PlatformStand = true
-				humanoid:ChangeState(Enum.HumanoidStateType.PlatformStanding)
+                local character = player.Character or player.CharacterAdded:Wait()
+                local humanoid = character:WaitForChild("Humanoid")
+                local root = character:WaitForChild("HumanoidRootPart")
+
+                -- Disable gravity
+                workspace.Gravity = 0
+
+                -- Enable PlatformStanding
+                humanoid.PlatformStand = true
+                humanoid:ChangeState(Enum.HumanoidStateType.PlatformStanding)
+
+                -- Cancel existing movement
+                root.AssemblyLinearVelocity = Vector3.zero
+                root.AssemblyAngularVelocity = Vector3.zero
+
+                -- Keep player floating
+                local attachment = Instance.new("Attachment")
+                attachment.Parent = root
+
+                local velocity = Instance.new("LinearVelocity")
+                velocity.Name = "ZeroGravity"
+                velocity.Attachment0 = attachment
+                velocity.MaxForce = math.huge
+                velocity.ForceLimitsEnabled = false
+                velocity.VectorVelocity = Vector3.zero
+                velocity.RelativeTo = Enum.ActuatorRelativeTo.World
+                velocity.Parent = root
 			else
 				window:Toast({
 					title = "Disabled",
@@ -87,13 +109,25 @@ return function(window, Rayfield)
 					duration = 4,
 				})
 				local player = game.Players.LocalPlayer
-				local character = player.Character or player.CharacterAdded:Wait()
-				local humanoid = character:WaitForChild("Humanoid")
+                local character = player.Character or player.CharacterAdded:Wait()
+                local humanoid = character:WaitForChild("Humanoid")
+                local root = character:WaitForChild("HumanoidRootPart")
 
-				workspace.Gravity = 196.2
+                workspace.Gravity = 196.2
 
-				humanoid.PlatformStand = false
-				humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+                local velocity = root:FindFirstChild("ZeroGravity")
+
+                if velocity then
+                    local attachment = velocity.Attachment0
+                    velocity:Destroy()
+
+                    if attachment then
+                        attachment:Destroy()
+                    end
+                end
+
+                humanoid.PlatformStand = false
+                humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
 			end
 		end,
 	})
