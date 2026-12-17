@@ -138,6 +138,13 @@ return function(window, Rayfield)
         if progress and teamFolder then
             progress:Set(countSpawns(teamFolder))
         end
+        window:Notify({
+            title = tostring(countSpawns(teamFolder)) .. " " .. tostring(teamName)" Spawns left",
+            content = "Notification Content",
+            icon = nil,
+            duration = 5,
+        })
+        
     end
 
     -- Hook every team's Spawns model: whenever a child is removed, refresh the bar
