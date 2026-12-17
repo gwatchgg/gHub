@@ -42,7 +42,151 @@ return function(window, Rayfield)
 	})
 
 	gametab:CreateDivider({ text = "Actual Code made by me", line = "false", spacing = "20" })
+    local workspace = game:GetService("Workspace")
+    local doomspires = workspace:WaitForChild("Doomspires")
+
+    local redteam = doomspires:WaitForChild("RED")
+    local blueteam = doomspires:WaitForChild("BLUE")
+    local yellowteam = doomspires:WaitForChild("YELLOW")
+    local greenteam = doomspires:WaitForChild("GREEN")
+
+    -- Highlight only each team's spawn points
+    -- One Highlight per Spawns model covers every SpawnLocation inside it
+    local teamColors = {
+        [redteam] = Color3.fromRGB(255, 0, 0),
+        [blueteam] = Color3.fromRGB(0, 0, 255),
+        [yellowteam] = Color3.fromRGB(255, 255, 0),
+        [greenteam] = Color3.fromRGB(0, 255, 0),
+    }
+
+    local highlights = {}
+
+    local function enableHighlights()
+        -- Create a new Highlight for each team's Spawns model
+        for team, color in pairs(teamColors) do
+            local spawns = team:FindFirstChild("Spawns")
+            if spawns then
+                local highlight = Instance.new("Highlight")
+                highlight.FillColor = color
+                highlight.OutlineColor = color
+                highlight.Enabled = true
+                highlight.Parent = spawns
+                table.insert(highlights, highlight)
+            end
+        end
+    end
+
+    local function disableHighlights()
+        -- Destroy all highlights
+        for _, highlight in pairs(highlights) do
+            highlight:Destroy()
+        end
+        highlights = {}
+    end
+
+    
+    local redprogress = gametab:CreateProgress({
+        name = "Total Red Spawns Destroyed",
+        range = { 11, 0 },
+        value = 11,
+    })
+
+    local blueprogress = gametab:CreateProgress({
+        name = "Total Blue Spawns Destroyed",
+        range = { 11, 0 },
+        value = 11,
+    })
+
+    local yellowprogress = gametab:CreateProgress({
+        name = "Total Yellow Spawns Destroyed",
+        range = { 11, 0 },
+        value = 11,
+    })
+
+    local greenprogress = gametab:CreateProgress({
+        name = "Total Green Spawns Destroyed",
+        range = { 11, 0 },
+        value = 11,
+    })
+
+
+    local progressByTeam = {
+        RED = redprogress,
+        BLUE = blueprogress,
+        YELLOW = yellowprogress,
+        GREEN = greenprogress,
+    }
+    
+
+    -- Count the SpawnLocations that physically exist in a team's Spawns model
+    local function countSpawns(teamFolder)
+        local spawns = teamFolder:FindFirstChild("Spawns")
+        if not spawns then
+            return 0
+        end
+        local count = 0
+        for _, child in pairs(spawns:GetChildren()) do
+            if child:IsA("SpawnLocation") then
+                count += 1
+            end
+        end
+        return count
+    end
+
+    -- Update one team's progress bar from its real spawn count
+    local function updateProgressBar(teamName)
+        local progress = progressByTeam[teamName]
+        local teamFolder = doomspires:FindFirstChild(teamName)
+        if progress and teamFolder then
+            progress:Set(countSpawns(teamFolder))
+        end
+    end
+
+    -- Hook every team's Spawns model: whenever a child is removed, refresh the bar
+    for teamName in pairs(progressByTeam) do
+        local teamFolder = doomspires:FindFirstChild(teamName)
+        local spawns = teamFolder and teamFolder:FindFirstChild("Spawns")
+        if spawns then
+            spawns.ChildRemoved:Connect(function(child)
+                if child:IsA("SpawnLocation") then
+                    updateProgressBar(teamName)
+                end
+            end)
+        end
+        updateProgressBar(teamName) -- initial sync at startup
+    end
+    
+    
+
+    gametab:CreateToggle({
+        name = "ESP spawns",
+        flag = "ToggleFlagesp",
+        value = false,
+        callback = function(value: boolean)
+            if value then
+                enableHighlights()
+                window:Notify({
+                    title = "Spawn ESP",
+                    content = "Activated",
+                    icon = nil,
+                    duration = 5,
+                })
+                
+            else
+                disableHighlights()
+                window:Notify({
+                    title = "Spawn ESP",
+                    content = "DeActivated",
+                    icon = nil,
+                    duration = 5,
+                })
+            end
+        end,
+    })
 	
+    gametab:CreateDivider({ text = "wanna player esp? theres one at reccomended hub", line = "false", spacing = "20"})
+    
+
 	gametab:CreateButton({
 		name = "Teleport to Blue Base",
 		description = "",
@@ -74,5 +218,7 @@ return function(window, Rayfield)
 			teleportTo(Vector3.new(130, 25, 0))
 		end,
 	})
+
+
 
 end
