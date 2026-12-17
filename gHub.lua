@@ -227,6 +227,35 @@ utilityTab:CreateButton({
     end,
 })
 
+utilityTab:CreateButton({
+    name = "Load Dex++",
+    description = "",
+    callback = function()
+        window:Toast({
+            title = "Running...",
+            subtitle = "",
+            subtitleAbove = false,
+            icon = nil,
+            avatar = nil,
+            minWidth = nil,
+            position = "Top",
+            duration = 4,
+        })
+        
+        loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))()
+        window:Toast({
+            title = "Runned succesfully (i think).",
+            subtitle = "",
+            subtitleAbove = false,
+            icon = nil,
+            avatar = nil,
+            minWidth = nil,
+            position = "Top",
+            duration = 4,
+        })
+    end,
+})
+
 utilityTab:CreateText({
     name = "Suggestions?",
     text = [[I mean i wont really check them, but you can try to send me some ideas on the issues tab on the github page.
