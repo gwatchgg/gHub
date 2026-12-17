@@ -38,8 +38,8 @@ return function(window, Rayfield)
 		end,
 	})
     gametab:CreateButton({
-            name = "Moondiety",
-            description = "Supported Hub",
+            name = "Noxus Hub",
+            description = "Supported PREMIUM Hub",
             callback = function()
                 window:Toast({
                     title = "Running...",
