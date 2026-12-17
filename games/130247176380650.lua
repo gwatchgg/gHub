@@ -53,84 +53,66 @@ return function(window, Rayfield)
 	})
 
 	gametab:CreateDivider({ text = "Actual Code made by me", line = "false", spacing = "20" })
-	gametab:CreateToggle({
-		name = "Space float",
-		flag = "0 gravity and platformstand",
-		value = false,
-		callback = function(value: boolean)
-			if value then
-				window:Toast({
-					title = "Enabled",
-					subtitle = "Space float",
-					subtitleAbove = false,
-					icon = nil,
-					avatar = nil,
-					minWidth = nil,
-					position = "Top",
-					duration = 4,
-				})
-				local player = game.Players.LocalPlayer
-                local character = player.Character or player.CharacterAdded:Wait()
-                local humanoid = character:WaitForChild("Humanoid")
-                local root = character:WaitForChild("HumanoidRootPart")
+	local originalGravity = workspace.Gravity
 
-                -- Disable gravity
+    gametab:CreateToggle({
+        name = "Space float",
+        flag = "0 gravity and platformstand",
+        value = false,
+
+        callback = function(value: boolean)
+            local player = game.Players.LocalPlayer
+            local character = player.Character or player.CharacterAdded:Wait()
+            local humanoid = character:WaitForChild("Humanoid")
+            local root = character:WaitForChild("HumanoidRootPart")
+
+            -- Remove old velocity constraint
+            local oldVelocity = root:FindFirstChild("ZeroGravity")
+
+            if oldVelocity then
+                local attachment = oldVelocity.Attachment0
+                oldVelocity:Destroy()
+
+                if attachment then
+                    attachment:Destroy()
+                end
+            end
+
+            if value then
                 workspace.Gravity = 0
 
-                -- Enable PlatformStanding
                 humanoid.PlatformStand = true
-                humanoid:ChangeState(Enum.HumanoidStateType.PlatformStanding)
+                humanoid:ChangeState(
+                    Enum.HumanoidStateType.PlatformStanding
+                )
 
-                -- Cancel existing movement
+                -- Stop initial movement
                 root.AssemblyLinearVelocity = Vector3.zero
                 root.AssemblyAngularVelocity = Vector3.zero
 
-                -- Keep player floating
-                local attachment = Instance.new("Attachment")
-                attachment.Parent = root
-
-                local velocity = Instance.new("LinearVelocity")
-                velocity.Name = "ZeroGravity"
-                velocity.Attachment0 = attachment
-                velocity.MaxForce = math.huge
-                velocity.ForceLimitsEnabled = false
-                velocity.VectorVelocity = Vector3.zero
-                velocity.RelativeTo = Enum.ActuatorRelativeTo.World
-                velocity.Parent = root
-			else
-				window:Toast({
-					title = "Disabled",
-					subtitle = "Space float",
-					subtitleAbove = false,
-					icon = nil,
-					avatar = nil,
-					minWidth = nil,
-					position = "Top",
-					duration = 4,
-				})
-				local player = game.Players.LocalPlayer
-                local character = player.Character or player.CharacterAdded:Wait()
-                local humanoid = character:WaitForChild("Humanoid")
-                local root = character:WaitForChild("HumanoidRootPart")
-
-                workspace.Gravity = 196.2
-
-                local velocity = root:FindFirstChild("ZeroGravity")
-
-                if velocity then
-                    local attachment = velocity.Attachment0
-                    velocity:Destroy()
-
-                    if attachment then
-                        attachment:Destroy()
-                    end
-                end
+                window:Toast({
+                    title = "Enabled",
+                    subtitle = "Space float",
+                    position = "Top",
+                    duration = 4,
+                })
+            else
+                workspace.Gravity = originalGravity
 
                 humanoid.PlatformStand = false
-                humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
-			end
-		end,
-	})
+                humanoid:ChangeState(
+                    Enum.HumanoidStateType.GettingUp
+                )
+
+                window:Toast({
+                    title = "Disabled",
+                    subtitle = "Space float",
+                    position = "Top",
+                    duration = 4,
+                })
+            end
+        end,
+    })
     gametab:CreateButton({
         name = "Kill velocity",
         description = "",
@@ -152,9 +134,9 @@ return function(window, Rayfield)
         icon = nil,
         flag = "InputFlag",
         numeric = true,
-        clearOnFocus = false,
+        clearOnFocus = true,
         forgetState = false,
-        value = "",
+        value = "0",
         placeholder = "Enter value",
         callback = function(text: string)
             local player = game.Players.LocalPlayer
@@ -190,9 +172,9 @@ return function(window, Rayfield)
         icon = nil,
         flag = "InputFlag",
         numeric = true,
-        clearOnFocus = false,
+        clearOnFocus = true,
         forgetState = false,
-        value = "",
+        value = "0",
         placeholder = "Enter value",
         callback = function(text: string)
             local player = game.Players.LocalPlayer
