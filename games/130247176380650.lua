@@ -95,6 +95,6 @@ return function(window, Rayfield)
             end
         end,
     })
-    end,
+        end,
 })
 end
