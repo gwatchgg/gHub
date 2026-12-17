@@ -55,23 +55,26 @@ return function(window, Rayfield)
 	gametab:CreateDivider({ text = "Actual Code made by me", line = "false", spacing = "20" })
 	local originalGravity = workspace.Gravity
 
+    local player = game.Players.LocalPlayer
+
     gametab:CreateToggle({
         name = "Space float",
         flag = "0 gravity and platformstand",
         value = false,
 
         callback = function(value: boolean)
-            local player = game.Players.LocalPlayer
-            local character = player.Character or player.CharacterAdded:Wait()
+            local character = player.Character
+            if not character then return end
+
             local humanoid = character:WaitForChild("Humanoid")
             local root = character:WaitForChild("HumanoidRootPart")
 
-            -- Remove old velocity constraint
-            local oldVelocity = root:FindFirstChild("ZeroGravity")
+            -- Remove previous velocity constraint
+            local velocity = root:FindFirstChild("ZeroGravity")
 
-            if oldVelocity then
-                local attachment = oldVelocity.Attachment0
-                oldVelocity:Destroy()
+            if velocity then
+                local attachment = velocity.Attachment0
+                velocity:Destroy()
 
                 if attachment then
                     attachment:Destroy()
@@ -82,34 +85,18 @@ return function(window, Rayfield)
                 workspace.Gravity = 0
 
                 humanoid.PlatformStand = true
-                humanoid:ChangeState(
-                    Enum.HumanoidStateType.PlatformStanding
-                )
 
-                -- Stop initial movement
-                root.AssemblyLinearVelocity = Vector3.zero
-                root.AssemblyAngularVelocity = Vector3.zero
-
-                window:Toast({
-                    title = "Enabled",
-                    subtitle = "Space float",
-                    position = "Top",
-                    duration = 4,
-                })
+                -- Small initial push
+                root.AssemblyLinearVelocity = Vector3.new(2, 1, 2)
+                root.AssemblyAngularVelocity = Vector3.new(0.2, 0.2, 0.2)
             else
                 workspace.Gravity = originalGravity
 
                 humanoid.PlatformStand = false
-                humanoid:ChangeState(
-                    Enum.HumanoidStateType.GettingUp
-                )
+                humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
 
-                window:Toast({
-                    title = "Disabled",
-                    subtitle = "Space float",
-                    position = "Top",
-                    duration = 4,
-                })
+                root.AssemblyLinearVelocity = Vector3.zero
+                root.AssemblyAngularVelocity = Vector3.zero
             end
         end,
     })
