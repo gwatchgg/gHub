@@ -131,4 +131,89 @@ return function(window, Rayfield)
 			end
 		end,
 	})
+    gametab:CreateButton({
+        name = "Kill velocity",
+        description = "",
+        callback = function()
+            local player = game.Players.LocalPlayer
+            local character = player.Character or player.CharacterAdded:Wait()
+            local root = character:WaitForChild("HumanoidRootPart")
+
+            -- Reset movement velocity
+            root.AssemblyLinearVelocity = Vector3.zero
+
+            -- Reset rotation velocity
+            root.AssemblyAngularVelocity = Vector3.zero
+        end,
+    })
+    gametab:CreateInput({
+        name = "Push player",
+        description = "ANGULAR",
+        icon = nil,
+        flag = "InputFlag",
+        numeric = true,
+        clearOnFocus = false,
+        forgetState = false,
+        value = "",
+        placeholder = "Enter value",
+        callback = function(text: string)
+            local player = game.Players.LocalPlayer
+            local character = player.Character or player.CharacterAdded:Wait()
+            local root = character:WaitForChild("HumanoidRootPart")
+
+            local strength = text.tonumber() or 0.1
+
+            root.AssemblyAngularVelocity = Vector3.new(
+                (math.random() * 2 - 1) * strength,
+                (math.random() * 2 - 1) * strength,
+                (math.random() * 2 - 1) * strength
+            )
+        end,
+    })
+    gametab:CreateText({
+        name = "Info",
+        text = [[Value	Effect
+                0.1	Very slow rotation
+                0.3	Gentle floating spin
+                0.5	Noticeable rotation
+                1	Moderate rotation
+                3	Fast spinning
+                10	Very fast spinning]],
+    })
+    gametab:CreateInput({
+        name = "Push Player",
+        description = "DIRECTIONAL",
+        icon = nil,
+        flag = "InputFlag",
+        numeric = true,
+        clearOnFocus = false,
+        forgetState = false,
+        value = "",
+        placeholder = "Enter value",
+        callback = function(text: string)
+            local player = game.Players.LocalPlayer
+            local character = player.Character or player.CharacterAdded:Wait()
+            local root = character:WaitForChild("HumanoidRootPart")
+
+            local strength = 3
+
+            root.AssemblyLinearVelocity = Vector3.new(
+                (math.random() * 2 - 1) * strength,
+                (math.random() * 2 - 1) * strength,
+                (math.random() * 2 - 1) * strength
+            )
+        end,
+    })
+    gametab:CreateText({
+        name = "Info",
+        text = [[Value	Effect
+                0.1	Almost no movement
+                0.5	Very gentle drift
+                1	Slow floating
+                3	Gentle push
+                5	Moderate push
+                10	Strong push
+                25	Very strong push]],
+    })
+    
 end
