@@ -179,6 +179,12 @@ return function(window, Rayfield)
                 table.insert(spawnConnections, spawns.ChildRemoved:Connect(function(child)
                     if child:IsA("SpawnLocation") then
                         updateProgressBar(teamName)
+                        window:Notify({
+                            title = tostring(countSpawns(teamFolder)),
+                            content = tostring(teamName) .. " Spawns left",
+                            icon = nil,
+                            duration = 5,
+                        })
                     end
                 end))
             end
@@ -190,10 +196,14 @@ return function(window, Rayfield)
             enableHighlights()
         end
 
-        window:Notify({
+        window:Toast({
             title = "Spawn Fetch",
-            content = "Spawn counts refreshed",
+            subtitle = "Spawn counts refreshed",
+            subtitleAbove = false,
             icon = nil,
+            avatar = nil,
+            minWidth = nil,
+            position = "Top",
             duration = 5,
         })
     end
