@@ -139,8 +139,8 @@ return function(window, Rayfield)
             progress:Set(countSpawns(teamFolder))
         end
         window:Notify({
-            title = tostring(countSpawns(teamFolder)) .. " " .. tostring(teamName) .. " Spawns left",
-            content = "Notification Content",
+            title = tostring(countSpawns(teamFolder)),
+            content = tostring(teamName) .. " Spawns left",
             icon = nil,
             duration = 5,
         })
