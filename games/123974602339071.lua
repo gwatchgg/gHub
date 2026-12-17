@@ -8,7 +8,7 @@ return function(window, Rayfield)
     gametab:CreateDivider({ text = "BEST HUB FOR THIS GAME", line = "false", spacing = "20" })
 	gametab:CreateButton({
 		name = "MorfOS",
-		description = "Universal Troll/Social",
+		description = "Universal Troll/Social..",
 		callback = function()
 			window:Toast({
 				title = "Running...",
