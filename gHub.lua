@@ -315,7 +315,7 @@ utilityTab:CreateInput({
     flag = "ExecuteFlag",
     numeric = false,
     clearOnFocus = true,
-    forgetState = false,
+    forgetState = true,
     value = "",
     placeholder = "https://scriptblox.com/raw/...",
     callback = function(text: string)
