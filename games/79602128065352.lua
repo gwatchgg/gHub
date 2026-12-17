@@ -86,25 +86,25 @@ return function(window, Rayfield)
 
     
     local redprogress = gametab:CreateProgress({
-        name = "Total Red Spawns Destroyed",
+        name = "Total Red Spawns ",
         steps = 11,
         value = 11,
     })
 
     local blueprogress = gametab:CreateProgress({
-        name = "Total Blue Spawns Destroyed",
+        name = "Total Blue Spawns ",
         steps = 11,
         value = 11,
     })
 
     local yellowprogress = gametab:CreateProgress({
-        name = "Total Yellow Spawns Destroyed",
+        name = "Total Yellow Spawns ",
         steps = 11,
         value = 11,
     })
 
     local greenprogress = gametab:CreateProgress({
-        name = "Total Green Spawns Destroyed",
+        name = "Total Green Spawns ",
         steps = 11,
         value = 11,
     })
