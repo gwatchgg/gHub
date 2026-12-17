@@ -137,14 +137,13 @@ return function(window, Rayfield)
         local teamFolder = doomspires:FindFirstChild(teamName)
         if progress and teamFolder then
             progress:Set(countSpawns(teamFolder))
-        end
-        window:Notify({
+            window:Notify({
             title = tostring(countSpawns(teamFolder)),
             content = tostring(teamName) .. " Spawns left",
             icon = nil,
             duration = 5,
         })
-        
+        end
     end
 
     -- Hook every team's Spawns model: whenever a child is removed, refresh the bar
